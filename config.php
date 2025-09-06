@@ -1,8 +1,8 @@
 <?php
-define("DB_SERVER", "localhost");
-define("DB_USERNAME", "root");
-define("DB_PASSWORD", "");
-define("DB_NAME", "letter_edu");
+define("DB_SERVER", "db.fr-pari1.bengt.wasmernet.com:10272");
+define("DB_USERNAME", "bd40e2747af38000e6946de23d2b");
+define("DB_PASSWORD", "068bbd40-e275-74bd-8000-2282359b4a77");
+define("DB_NAME", "dbnWtvpgqVpiKvEVZviXDB5E");
 
 class Database
 {
