@@ -1,6 +1,4 @@
-DROP DATABASE IF EXISTS letter_edu;
-
-CREATE DATABASE IF NOT EXISTS letter_edu;
+CREATE DATABASE IF NOT EXISTS letter_edu CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE letter_edu;
 
