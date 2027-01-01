@@ -79,12 +79,18 @@ if (isset($_GET['lessonid'])) {
             margin-top: 40px;
         }
 
+        .lesson-content h2,
+        .video-title {
+            text-align: left;
+        }
+
         .video-wrapper iframe {
             width: 100%;
             height: 450px;
             border: none;
             border-radius: 8px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
         }
 
         .action-buttons {
@@ -192,8 +198,7 @@ if (isset($_GET['lessonid'])) {
                 <?php if ($item['type'] == 'content'): ?>
                     <div class="lesson-content">
                         <h2 class="fade-in-item" style="animation-delay: <?= $delay += 0.2 ?>s;"><?= e($item['title']) ?></h2>
-                        <p class="fade-in-item" style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;">
-                            <?= e($item['description']) ?></p>
+                        <p class="fade-in-item" style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;"><?= e($item['description']) ?></p>
                     </div>
                 <?php elseif ($item['type'] == 'video'): ?>
                     <div class="video-wrapper">
@@ -201,8 +206,7 @@ if (isset($_GET['lessonid'])) {
                         </h2>
                         <iframe src="https://youtube.com/embed/<?= e($item['link']) ?>" title="<?= e($item['title']) ?>" class="fade-in-item"
                             style="animation-delay: <?= $delay += 0.2 ?>s;"></iframe>
-                        <p class="fade-in-item" style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;">
-                            <?= e($item['description']) ?></p>
+                        <p class="fade-in-item" style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;"><?= e($item['description']) ?></p>
                     </div>
                 <?php endif; ?>
             <?php endforeach; ?>
