@@ -32,7 +32,7 @@ if (isset($_GET['lessonid'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $lesson['title'] ?></title>
+    <title><?= e($lesson['title']) ?></title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <style>
         .container {
@@ -182,8 +182,8 @@ if (isset($_GET['lessonid'])) {
 
         <?php $delay = 0 ?>
         <section class="lesson-section">
-            <h1 class="lesson-title" style="animation-delay: <?= $delay ?>s"><?= $lesson['title'] ?></h1>
-            <p class="lesson-description" style="animation-delay: <?= $delay += 0.2 ?>s"><?= $lesson['description'] ?>
+            <h1 class="lesson-title" style="animation-delay: <?= $delay ?>s"><?= e($lesson['title']) ?></h1>
+            <p class="lesson-description" style="animation-delay: <?= $delay += 0.2 ?>s"><?= e($lesson['description']) ?>
             </p>
 
             <hr style="animation-delay: <?= $delay + 0.3 ?>s">
@@ -191,18 +191,18 @@ if (isset($_GET['lessonid'])) {
             <?php foreach ($lesson_items as $index => $item): ?>
                 <?php if ($item['type'] == 'content'): ?>
                     <div class="lesson-content">
-                        <h2 id="Teppa" style="animation-delay: <?= $delay += 0.2 ?>s;"><?= $item['title'] ?></h2>
+                        <h2 id="Teppa" style="animation-delay: <?= $delay += 0.2 ?>s;"><?= e($item['title']) ?></h2>
                         <p id="Teppa" style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;">
-                            <?= $item['description'] ?></p>
+                            <?= e($item['description']) ?></p>
                     </div>
                 <?php elseif ($item['type'] == 'video'): ?>
                     <div class="video-wrapper">
-                        <h2 class="video-title" id="Teppa" style="animation-delay: <?= $delay += 0.2 ?>s;"><?= $item['title'] ?>
+                        <h2 class="video-title" id="Teppa" style="animation-delay: <?= $delay += 0.2 ?>s;"><?= e($item['title']) ?>
                         </h2>
-                        <iframe src="https://youtube.com/embed/<?= $item['link'] ?>" title="<?= $item['title'] ?>" id="Teppa"
+                        <iframe src="https://youtube.com/embed/<?= e($item['link']) ?>" title="<?= e($item['title']) ?>" id="Teppa"
                             style="animation-delay: <?= $delay += 0.2 ?>s;"></iframe>
                         <p id="Teppa" style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;">
-                            <?= $item['description'] ?></p>
+                            <?= e($item['description']) ?></p>
                     </div>
                 <?php endif; ?>
             <?php endforeach; ?>

@@ -1,5 +1,5 @@
 <?php include 'auth.php'?>
-<?
+<?php
 
 $lessonid = isset($_GET['lessonid']) ? intval($_GET['lessonid']) : null;
 
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
         }
     } elseif (isset($_POST['update_test'])) {
-        $test_id = $_POST['test_id'];
+        $test_id = intval($_POST['test_id']);
         $question = $_POST['question'];
         $options = $_POST['options'];
         $correct_option = $_POST['correct_option'];
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 if (isset($_GET['delete_id'])) {
-    $delete_id = $_GET['delete_id'];
+    $delete_id = intval($_GET['delete_id']);
     $query->delete('test', "id = '$delete_id'");
     header("Location: ?lessonid=$lessonid");
     exit;
@@ -152,7 +152,7 @@ if (isset($_GET['delete_id'])) {
                                 <input type="hidden" name="test_id" value="<?= $edit_test['id'] ?? '' ?>">
                                 <div class="form-group">
                                     <label for="question">Test Question</label>
-                                    <textarea name="question" id="question" class="form-control" rows="4" placeholder="Enter the question" required><?= $edit_test['question'] ?? '' ?></textarea>
+                                    <textarea name="question" id="question" class="form-control" rows="4" placeholder="Enter the question" required><?= e($edit_test['question'] ?? '') ?></textarea>
                                 </div>
 
                                 <div id="options-container">
@@ -160,7 +160,7 @@ if (isset($_GET['delete_id'])) {
                                     <?php if ($edit_test): ?>
                                         <?php foreach ($edit_test_options as $index => $option): ?>
                                             <div class="option-item d-flex align-items-center mb-2">
-                                                <input type="text" name="options[]" class="form-control mr-2" placeholder="Option text" value="<?= $option['option_text'] ?>" required>
+                                                <input type="text" name="options[]" class="form-control mr-2" placeholder="Option text" value="<?= e($option['option_text']) ?>" required>
                                                 <input type="radio" name="correct_option" value="<?= $index ?>" <?= $option['is_correct'] ? 'checked' : '' ?>> Correct
                                                 <button type="button" class="btn btn-danger btn-sm ml-2 remove-option">Remove</button>
                                             </div>
@@ -197,7 +197,7 @@ if (isset($_GET['delete_id'])) {
                                             <tr>
                                                 <td><?= $index + 1 ?></td>
                                                 <td>
-                                                    <p style="white-space: pre-wrap;"><?= $test['question'] ?></p>
+                                                    <p style="white-space: pre-wrap;"><?= e($test['question']) ?></p>
                                                 </td>
                                                 <td>
                                                     <a href="?lessonid=<?= $lessonid ?>&edit_test_id=<?= $test['id'] ?>" class="btn btn-warning btn-sm">Edit</a>
@@ -219,7 +219,7 @@ if (isset($_GET['delete_id'])) {
                                         <option value="" selected disabled>-- Select a Lesson --</option>
                                         <?php foreach ($lessons as $index => $lesson): ?>
                                             <option value="<?= $lesson['id'] ?>" <?= $lesson['id'] == $lessonid ? 'selected' : '' ?>>
-                                                <?= $index + 1 . ". " . $lesson['title'] ?>
+                                                <?= e($index + 1 . ". " . $lesson['title']) ?>
                                             </option>
                                         <?php endforeach; ?>
                                     </select>

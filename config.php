@@ -1,8 +1,11 @@
 <?php
-define("DB_SERVER", "localhost");
-define("DB_USERNAME", "root");
-define("DB_PASSWORD", "");
-define("DB_NAME", "letter_edu");
+// Database settings come from the environment; the defaults suit a local XAMPP/LAMP install.
+define("DB_SERVER", getenv('DB_HOST') ?: 'localhost');
+define("DB_USERNAME", getenv('DB_USER') ?: 'root');
+define("DB_PASSWORD", getenv('DB_PASS') ?: '');
+define("DB_NAME", getenv('DB_NAME') ?: 'letter_edu');
+
+mysqli_report(MYSQLI_REPORT_OFF);
 
 class Database
 {
@@ -10,11 +13,15 @@ class Database
 
     public function __construct()
     {
-        $this->conn = new mysqli(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
+        $this->conn = @new mysqli(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
 
         if ($this->conn->connect_error) {
-            die("Database connection error: " . $this->conn->connect_error);
+            error_log("Database connection error: " . $this->conn->connect_error);
+            http_response_code(500);
+            die("Database connection error.");
         }
+
+        $this->conn->set_charset('utf8mb4');
     }
 
     public function __destruct()
@@ -29,7 +36,8 @@ class Database
         $result = $this->conn->prepare($sql);
 
         if (!$result) {
-            return "SQL error: " . $this->conn->error;
+            error_log("SQL error: " . $this->conn->error);
+            return "SQL error";
         }
 
         if ($params) {
@@ -37,7 +45,8 @@ class Database
         }
 
         if (!$result->execute()) {
-            return "Execution error: " . $result->error;
+            error_log("Execution error: " . $result->error);
+            return "Execution error";
         }
 
         return $result;
@@ -105,6 +114,52 @@ class Database
 
     public function hashPassword($password)
     {
-        return hash_hmac('sha256', $password, 'iqbolshoh');
+        return password_hash($password, PASSWORD_DEFAULT);
     }
+
+    /**
+     * Checks a password against a stored hash. Older installs stored an
+     * HMAC-SHA256 digest; those still verify and report that a rehash is due.
+     */
+    public function verifyPassword($password, $hash, &$needsRehash = false)
+    {
+        if (password_get_info($hash)['algo'] !== null && password_verify($password, $hash)) {
+            $needsRehash = password_needs_rehash($hash, PASSWORD_DEFAULT);
+            return true;
+        }
+
+        if (preg_match('/^[0-9a-f]{64}$/', $hash) && hash_equals($hash, hash_hmac('sha256', $password, 'iqbolshoh'))) {
+            $needsRehash = true;
+            return true;
+        }
+
+        return false;
+    }
+}
+
+/**
+ * Escapes a value for HTML output.
+ */
+function e($value)
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+
+/**
+ * Starts the admin session with a hardened cookie.
+ */
+function start_secure_session()
+{
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        return;
+    }
+
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'httponly' => true,
+        'samesite' => 'Strict',
+    ]);
+    session_start();
 }

@@ -159,8 +159,8 @@
 
         foreach ($lessons as $lesson): ?>
             <div class="lesson-card" style="animation-delay: <?= $delay ?>s;">
-                <h3><?= $lesson['title'] ?></h3>
-                <p><?= $lesson['description'] ?></p>
+                <h3><?= e($lesson['title']) ?></h3>
+                <p><?= e($lesson['description']) ?></p>
                 <a href="lesson_detail.php?lessonid=<?= urlencode($lesson['id']) ?>">
                     <button class="btn">Start Learning</button>
                 </a>

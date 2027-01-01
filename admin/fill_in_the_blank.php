@@ -1,5 +1,5 @@
 <?php include 'auth.php'?>
-<?
+<?php
 
 $lessonid = isset($_GET['lessonid']) ? intval($_GET['lessonid']) : null;
 
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'correct_answer' => $correct_answer
         ]);
     } elseif (isset($_POST['update_blank'])) {
-        $blank_id = $_POST['blank_id'];
+        $blank_id = intval($_POST['blank_id']);
         $sentence = $_POST['sentence'];
         $correct_answer = $_POST['correct_answer'];
 
@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 if (isset($_GET['delete_id'])) {
-    $delete_id = $_GET['delete_id'];
+    $delete_id = intval($_GET['delete_id']);
     $query->delete('fill_in_the_blank', "id = '$delete_id'");
     header("Location: ?lessonid=$lessonid");
     exit;
@@ -134,11 +134,11 @@ if (isset($_GET['delete_id'])) {
                                 <input type="hidden" name="blank_id" value="<?= $edit_blank['id'] ?? '' ?>">
                                 <div class="form-group">
                                     <label for="sentence">Sentence with Blank</label>
-                                    <textarea name="sentence" id="sentence" class="form-control" rows="4" placeholder="Enter the sentence with a blank" required><?= $edit_blank['sentence'] ?? '' ?></textarea>
+                                    <textarea name="sentence" id="sentence" class="form-control" rows="4" placeholder="Enter the sentence with a blank" required><?= e($edit_blank['sentence'] ?? '') ?></textarea>
                                 </div>
                                 <div class="form-group">
                                     <label for="correct_answer">Correct Answer</label>
-                                    <input type="text" name="correct_answer" id="correct_answer" class="form-control" placeholder="Enter the correct answer" required value="<?= $edit_blank['correct_answer'] ?? '' ?>">
+                                    <input type="text" name="correct_answer" id="correct_answer" class="form-control" placeholder="Enter the correct answer" required value="<?= e($edit_blank['correct_answer'] ?? '') ?>">
                                 </div>
 
                                 <div class="form-group mt-4">
@@ -163,7 +163,7 @@ if (isset($_GET['delete_id'])) {
                                             <tr>
                                                 <td><?= $index + 1 ?></td>
                                                 <td>
-                                                    <p style="white-space: pre-wrap;"><?= $blank['sentence'] ?></p>
+                                                    <p style="white-space: pre-wrap;"><?= e($blank['sentence']) ?></p>
                                                 </td>
                                                 <td>
                                                     <a href="?lessonid=<?= $lessonid ?>&edit_blank_id=<?= $blank['id'] ?>" class="btn btn-warning btn-sm">Edit</a>
@@ -185,7 +185,7 @@ if (isset($_GET['delete_id'])) {
                                         <option value="" selected disabled>-- Select a Lesson --</option>
                                         <?php foreach ($lessons as $index => $lesson): ?>
                                             <option value="<?= $lesson['id'] ?>" <?= $lesson['id'] == $lessonid ? 'selected' : '' ?>>
-                                                <?= $index + 1 . ". " . $lesson['title'] ?>
+                                                <?= e($index + 1 . ". " . $lesson['title']) ?>
                                             </option>
                                         <?php endforeach; ?>
                                     </select>

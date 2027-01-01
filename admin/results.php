@@ -1,5 +1,5 @@
 <?php include 'auth.php'?>
-<?
+<?php
 
 $lesson_id = isset($_GET['lesson_id']) ? intval($_GET['lesson_id']) : 0;
 
@@ -58,7 +58,7 @@ if ($lesson_id > 0) {
                                                     <tr>
                                                         <td><?= $key + 1 ?></td>
                                                         <td>
-                                                            <?= $lesson['title'] ?>
+                                                            <?= e($lesson['title']) ?>
                                                         </td>
                                                         <td>
                                                             <a href="?lesson_id=<?= $lesson['id'] ?>" class="btn btn-primary btn-sm">View Results</a>
@@ -82,7 +82,7 @@ if ($lesson_id > 0) {
                                                 <?php foreach ($results as $key => $result): ?>
                                                     <tr>
                                                         <td><?= $key + 1 ?></td>
-                                                        <td><?= $result['participant_name'] ?></td>
+                                                        <td><?= e($result['participant_name']) ?></td>
                                                         <td><?= $result['total_questions'] ?></td>
                                                         <td><?= $result['answered_questions'] ?></td>
                                                         <td>

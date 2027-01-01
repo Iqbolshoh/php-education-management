@@ -7,16 +7,16 @@ function pagePath($pageTitle, $breadcrumb)
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <h1 class="m-0 text-dark">
-                        <?php echo $pageTitle; ?>
+                        <?= e($pageTitle) ?>
                     </h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <?php foreach ($breadcrumb as $item): ?>
                             <?php if ($item['url'] === '#'): ?>
-                                <li class="breadcrumb-item active"><?php echo $item['title']; ?></li>
+                                <li class="breadcrumb-item active"><?= e($item['title']) ?></li>
                             <?php else: ?>
-                                <li class="breadcrumb-item"><a href="<?php echo $item['url']; ?>"><?php echo $item['title']; ?></a>
+                                <li class="breadcrumb-item"><a href="<?= e($item['url']) ?>"><?= e($item['title']) ?></a>
                                 </li>
                             <?php endif; ?>
                         <?php endforeach; ?>
@@ -41,7 +41,7 @@ function pagePath($pageTitle, $breadcrumb)
             <a href="../" class="nav-link">Home</a>
         </li>
         <li class="nav-item d-none d-sm-inline-block">
-            <a href="./logout/" class="nav-link">Logout</a>
+            <a href="../logout/" class="nav-link">Logout</a>
         </li>
     </ul>
 
@@ -93,7 +93,7 @@ function pagePath($pageTitle, $breadcrumb)
                 <img src="./src/images/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info">
-                <a href="./user.php" class="d-block"><?= $_SESSION['last_name'] . " " . $_SESSION['first_name'] ?></a>
+                <a href="./user.php" class="d-block"><?= e($_SESSION['last_name'] . " " . $_SESSION['first_name']) ?></a>
             </div>
         </div>
 

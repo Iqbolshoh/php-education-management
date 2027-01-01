@@ -1,5 +1,5 @@
 <?php include 'auth.php'?>
-<?
+<?php
 
 $topics = $query->select('lessons', '*');
 
@@ -14,20 +14,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['insert'])) {
 
     if ($insert) {
         header("Location: ./topics.php");
+        exit;
     }
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['delete'])) {
-    $id = $_POST['id'];
+    $id = intval($_POST['id']);
     $delete = $query->delete('lessons', "id = $id");
 
     if ($delete) {
         header("Location: ./topics.php");
+        exit;
     }
 }
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['id'])) {
-    $id = $_POST['id'] ?? null;
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['id']) && !isset($_POST['delete'])) {
+    $id = intval($_POST['id'] ?? 0);
     $title = $_POST['title'] ?? null;
     $description = $_POST['description'] ?? null;
 
@@ -38,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['id'])) {
 
     if ($update) {
         header("Location: ./topics.php");
+        exit;
     }
 }
 ?>
@@ -113,6 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['id'])) {
                                             if ($topics) {
                                                 $count = 1;
                                                 foreach ($topics as $topic) {
+                                                    $topic = array_map('e', $topic);
                                                     echo "<tr>";
                                                     echo "<td>{$count}</td>";
                                                     echo "<td>{$topic['title']}</td>";
