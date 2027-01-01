@@ -59,7 +59,7 @@ if (isset($_GET['delete_id'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <title>Dropdown</title>
+    <title>Dropdown | Letter edu Admin</title>
     <?php include 'includes/css.php'; ?>
     <style>
         button {

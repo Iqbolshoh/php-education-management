@@ -18,7 +18,7 @@ if ($lesson_id > 0) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <title>Results</title>
+    <title>Results | Letter edu Admin</title>
     <?php include 'includes/css.php'; ?>
 </head>
 

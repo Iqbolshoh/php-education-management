@@ -32,7 +32,7 @@ if (isset($_GET['lessonid'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= e($lesson['title']) ?></title>
+    <title><?= e($lesson['title']) ?> | Letter edu</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <style>
         .container {
@@ -122,7 +122,7 @@ if (isset($_GET['lessonid'])) {
         .lesson-title,
         .lesson-description,
         hr,
-        #Teppa {
+        .fade-in-item {
             opacity: 0;
             transform: translateY(50px);
             animation: fadeInUp 1s ease forwards;
@@ -191,23 +191,23 @@ if (isset($_GET['lessonid'])) {
             <?php foreach ($lesson_items as $index => $item): ?>
                 <?php if ($item['type'] == 'content'): ?>
                     <div class="lesson-content">
-                        <h2 id="Teppa" style="animation-delay: <?= $delay += 0.2 ?>s;"><?= e($item['title']) ?></h2>
-                        <p id="Teppa" style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;">
+                        <h2 class="fade-in-item" style="animation-delay: <?= $delay += 0.2 ?>s;"><?= e($item['title']) ?></h2>
+                        <p class="fade-in-item" style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;">
                             <?= e($item['description']) ?></p>
                     </div>
                 <?php elseif ($item['type'] == 'video'): ?>
                     <div class="video-wrapper">
-                        <h2 class="video-title" id="Teppa" style="animation-delay: <?= $delay += 0.2 ?>s;"><?= e($item['title']) ?>
+                        <h2 class="video-title fade-in-item" style="animation-delay: <?= $delay += 0.2 ?>s;"><?= e($item['title']) ?>
                         </h2>
-                        <iframe src="https://youtube.com/embed/<?= e($item['link']) ?>" title="<?= e($item['title']) ?>" id="Teppa"
+                        <iframe src="https://youtube.com/embed/<?= e($item['link']) ?>" title="<?= e($item['title']) ?>" class="fade-in-item"
                             style="animation-delay: <?= $delay += 0.2 ?>s;"></iframe>
-                        <p id="Teppa" style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;">
+                        <p class="fade-in-item" style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;">
                             <?= e($item['description']) ?></p>
                     </div>
                 <?php endif; ?>
             <?php endforeach; ?>
 
-            <div class="action-buttons" id="Teppa"
+            <div class="action-buttons fade-in-item"
                 style="white-space: pre-wrap; animation-delay: <?= $delay += 0.2 ?>s;">
                 <a href="lessons.php">Back to Lessons</a>
                 <a href="worksheet.php?lessonid=<?= $lessonid ?>">Worksheet </a>

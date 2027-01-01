@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <title>AdminLTE 3 | User settings</title>
+    <title>User Settings | Letter edu Admin</title>
     <?php include 'includes/css.php'; ?>
 </head>
 <style>
