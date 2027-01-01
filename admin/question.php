@@ -75,7 +75,7 @@ if (isset($_GET['delete_question_id'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <title>AdminLTE 3 | Test</title>
+    <title>Text Questions | Letter edu Admin</title>
     <?php include 'includes/css.php'; ?>
 </head>
 

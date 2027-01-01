@@ -137,7 +137,7 @@ if (isset($_GET['lessonid'])) {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>WorkSheet | Task for: <?= e($lesson[0]['title']) ?></title>
+        <title>Worksheet: <?= e($lesson[0]['title']) ?> | Letter edu</title>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     </head>
 
