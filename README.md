@@ -1,138 +1,146 @@
-# 🎓 PHP Education Management  
+# 🎓 Letter edu: PHP Education Management
 
-The **`php-education-management`** project offers a **comprehensive** and **adaptable** platform designed for educational institutions. With its **intuitive admin panel** and **dynamic features**, it simplifies administrative tasks, ensuring a **seamless experience** for both educators and students.  
+Letter edu is a small English-learning site written in plain PHP and MySQL. Visitors read lessons (text and YouTube videos) and then take a worksheet with six kinds of exercises. An AdminLTE panel lets the teacher manage lessons, lesson items, exercises and results.
 
-![📌 Homepage Banner](https://github.com/Iqbolshoh/letter-edu/blob/main/images/banner-1.png)  
+![Home page](images/home-desktop.webp)
 
----
+## ✨ Features
 
-## 📚 **Project Features**  
+**Public site**
+- 🏠 Home, About and Lessons pages
+- 📖 Lesson page that shows the lesson's items in order. Each item is either a text block or an embedded YouTube video.
+- 📝 Worksheet for each lesson. The visitor enters a name, answers the questions, and gets a score. The order of questions, test options and dropdown choices is shuffled on every load.
+  - Multiple-choice tests
+  - True / False statements
+  - Dropdown questions
+  - Fill in the blank (not case-sensitive)
+  - Matching (left side → right side)
+  - Text question with ordered answers
+- 📊 Every submitted worksheet is saved with the participant's name and score
 
-✅ **🏫 Education-Oriented** – Designed for **schools, colleges, and institutions**  
-✅ **📂 Course Management** – Add, edit, and organize educational materials  
-✅ **📝 Student Data Handling** – Keep track of **student records & progress**  
-✅ **📖 Resource Sharing** – Upload **documents, videos, and materials**  
-✅ **🖥 Admin Panel** – Manage **everything in one place**  
+**Admin panel** (`/admin`, login at `/login`)
+- 📈 Dashboard with the number of topics, questions and submitted results
+- 📚 Topics (lessons): add, edit, delete
+- 🎬 Lesson items: add, edit, reorder and delete text/video blocks. A pasted YouTube link is reduced to its video ID.
+- 🧩 One page for each exercise type
+- 🏆 Results for each lesson: participant, total questions, correct answers, percentage
+- 👤 User settings: name, email, username, password
 
-![📚 Courses & Tests](https://github.com/Iqbolshoh/letter-edu/blob/main/images/banner-2.png)  
+## 📸 Screenshots
 
----
+| Lessons | Lesson page |
+| --- | --- |
+| ![Lessons](images/lessons-desktop.webp) | ![Lesson page](images/lesson-detail-desktop.webp) |
 
-## 🔐 **Admin Panel Features**  
+| Worksheet | Admin login |
+| --- | --- |
+| ![Worksheet](images/worksheet-desktop.webp) | ![Login](images/login-desktop.webp) |
 
-The **Admin Panel** is designed with **ease of use** in mind, enabling administrators to:  
+| Admin dashboard | Lesson items |
+| --- | --- |
+| ![Dashboard](images/admin-dashboard-desktop.webp) | ![Lesson items](images/admin-lesson-items-desktop.webp) |
 
-- 🛠 **Manage Courses** – Add, update, or delete educational content  
-- 🏫 **Monitor Student Progress** – Track grades, attendance, and performance  
-- 📤 **Upload Resources** – Share **documents, videos, and files**  
-- 🏆 **Generate Reports** – View insights on student performance  
+| Tests | Results |
+| --- | --- |
+| ![Tests](images/admin-tests-desktop.webp) | ![Results](images/admin-results-desktop.webp) |
 
-![⚙ Admin Dashboard](https://github.com/Iqbolshoh/letter-edu/blob/main/images/banner-3.png)  
+**Mobile**
 
-🔐 **Admin Credentials**  
-- **👨‍💻 Admin Login:** `iqbolshoh`  
-- **🔑 Password:** `IQBOLSHOH`  
+| Home | Lessons | Lesson | Worksheet | Admin |
+| --- | --- | --- | --- | --- |
+| ![Home mobile](images/home-mobile.webp) | ![Lessons mobile](images/lessons-mobile.webp) | ![Lesson mobile](images/lesson-detail-mobile.webp) | ![Worksheet mobile](images/worksheet-mobile.webp) | ![Admin mobile](images/admin-dashboard-mobile.webp) |
 
----
+## 🛠 Tech stack
 
-## 📝 **Add Topics Feature**  
+- PHP with `mysqli` prepared statements (no framework, no Composer packages)
+- MySQL / MariaDB
+- AdminLTE 3, Bootstrap 4, jQuery, SweetAlert2 and Toastr for the admin panel (bundled in `admin/src`)
+- Plain CSS for the public pages; Font Awesome and Google Fonts from CDNs
 
-This feature allows **administrators** to effortlessly add **new topics** to courses. By updating content, administrators can ensure that learning materials remain **relevant and up to date**.  
+## 🚀 Getting started
 
-![📜 Add Topics](https://github.com/Iqbolshoh/letter-edu/blob/main/images/banner-4.png)  
+1. **Clone**
+   ```bash
+   git clone https://github.com/Iqbolshoh/php-education-management.git
+   cd php-education-management
+   ```
+2. **Create the database.** `database.sql` creates the `letter_edu` database, its tables, three sample lessons with exercises, and the admin user.
+   ```bash
+   mysql -u root -p < database.sql
+   ```
+3. **Configure the connection.** `config.php` reads these environment variables and falls back to a local XAMPP-style default:
 
-🔹 **Quickly add new topics** to any course  
-🔹 **Modify existing content** for better clarity  
-🔹 **Attach PDFs, images, and videos** for better engagement  
+   | Variable | Default |
+   | --- | --- |
+   | `DB_HOST` | `localhost` |
+   | `DB_USER` | `root` |
+   | `DB_PASS` | *(empty)* |
+   | `DB_NAME` | `letter_edu` |
 
----
+4. **Run it**
+   ```bash
+   DB_USER=myuser DB_PASS=secret php -S localhost:8000
+   ```
+   Open `http://localhost:8000`. The admin panel is at `http://localhost:8000/login/`.
 
-## 🚀 **Admin Panel Features at a Glance**  
+### 🔐 Demo login
 
-🎯 **Content Management** – Easily modify **course descriptions, images, and materials**  
-📖 **Student Management** – Maintain **detailed records** of enrolled students  
-📂 **Resource Sharing** – Upload **documents, videos, and learning materials**  
-📊 **Test & Assessment System** – Create and evaluate **student tests**  
+| Username | Password |
+| --- | --- |
+| `iqbolshoh` | `IQBOLSHOH` |
 
-![📋 Add Tests](https://github.com/Iqbolshoh/letter-edu/blob/main/images/banner-5.png)  
+This is a demo default from `database.sql`. Change it under **User settings** after the first login.
 
----
+### ⬆️ Upgrading an older database
 
-## 🖥 Technologies Used
-![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-%23563D7C.svg?style=for-the-badge&logo=bootstrap&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black)
-![jQuery](https://img.shields.io/badge/jQuery-%230e76a8.svg?style=for-the-badge&logo=jquery&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-%234479A1.svg?style=for-the-badge&logo=mysql&logoColor=white)
+Older copies of `database.sql` created `answers.question_id` without `ON DELETE CASCADE`, so a lesson with a text question could not be deleted. To fix an existing database:
 
-## 📜 License
-This project is open-source and available under the **MIT License**.
+```sql
+SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = 'letter_edu' AND TABLE_NAME = 'answers' AND REFERENCED_TABLE_NAME = 'questions';
+-- then, using that name:
+ALTER TABLE answers DROP FOREIGN KEY <name>,
+  ADD FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE;
+```
 
-## 🤝 Contributing  
-🎯 Contributions are welcome! If you have suggestions or want to enhance the project, feel free to fork the repository and submit a pull request.
+Old password hashes keep working. They are replaced with `password_hash()` hashes the next time that user logs in.
 
-## 📬 Connect with Me  
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let’s connect! You can reach me on these platforms:
+## 🔒 Security notes
 
-<div align="center">
-  <table>
-    <tr>
-      <td>
-        <a href="https://iqbolshoh.uz" target="_blank">
-          <img src="https://img.icons8.com/color/48/domain.png" 
-               height="40" width="40" alt="Website" title="Website" />
-        </a>
-      </td>
-      <td>
-        <a href="mailto:iilhomjonov777@gmail.com" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg"
-               height="40" width="40" alt="Email" title="Email" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/iqbolshoh" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg"
-               height="40" width="40" alt="GitHub" title="GitHub" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.linkedin.com/in/iqbolshoh/" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg"
-               height="40" width="40" alt="LinkedIn" title="LinkedIn" />
-        </a>
-      </td>
-      <td>
-        <a href="https://t.me/iqbolshoh_777" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg"
-               height="40" width="40" alt="Telegram" title="Telegram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://wa.me/998997799333" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg"
-               height="40" width="40" alt="WhatsApp" title="WhatsApp" />
-        </a>
-      </td>
-      <td>
-        <a href="https://instagram.com/iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg"
-               height="40" width="40" alt="Instagram" title="Instagram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://x.com/iqbolshoh_777" target="_blank">
-          <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"
-               height="40" width="40" alt="X" title="X (Twitter)" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.youtube.com/@Iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg"
-               height="40" width="40" alt="YouTube" title="YouTube" />
-        </a>
-      </td>
-    </tr>
-  </table>
-</div>
+- All queries run through `mysqli` prepared statements, and ids taken from the request are cast to integers.
+- User-visible text is escaped with the `e()` helper in `config.php`.
+- Passwords use `password_hash()` / `password_verify()`.
+- The admin session cookie is `HttpOnly` and `SameSite=Strict`, and the session id changes on login.
+
+## 📁 Project structure
+
+```
+├── index.php, about.php, lessons.php   # public pages
+├── lesson_detail.php                   # lesson items (text / video)
+├── worksheet.php                       # exercises, scoring, result saving
+├── 404.php
+├── config.php                          # DB class, e(), start_secure_session()
+├── database.sql                        # schema + sample data
+├── includes/                           # public header and footer
+├── login/, logout/                     # admin authentication
+├── admin/                              # AdminLTE panel (topics, lesson items, exercises, results, user)
+│   ├── includes/                       # navbar/sidebar, CSS/JS includes, footer
+│   └── src/                            # bundled AdminLTE, Bootstrap, jQuery, SweetAlert2, Toastr
+└── images/                             # README screenshots
+```
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Iqbolshoh Ilhomjonov
+
+## 🤝 Connect with Me
+
+- 📧 Email: [iilhomjonov777@gmail.com](mailto:iilhomjonov777@gmail.com)
+- 📱 Phone: [+998 99 779 93 33](tel:+998997799333)
+- 💻 GitHub: [iqbolshoh](https://github.com/iqbolshoh)
+- 💼 LinkedIn: [iqbolshoh](https://linkedin.com/in/iqbolshoh)
+- ✈️ Telegram: [+998997799333](https://t.me/+998997799333)
+- 💬 WhatsApp: [+998997799333](https://wa.me/998997799333)
+- 📸 Instagram: [iqbolshoh.dev](https://instagram.com/iqbolshoh.dev)
+- 🐦 X (Twitter): [iqbolshoh_dev](https://x.com/iqbolshoh_dev)
+- ▶️ YouTube: [@iqbolshoh_dev](https://www.youtube.com/@iqbolshoh_dev)
