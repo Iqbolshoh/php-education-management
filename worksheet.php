@@ -369,6 +369,13 @@ if (isset($_GET['lessonid'])) {
                 transform: translateY(0);
             }
         }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.2rem;
+                letter-spacing: 1px;
+            }
+        }
     </style>
 
     <body>
