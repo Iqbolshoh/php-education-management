@@ -82,7 +82,7 @@ if ($lesson_id > 0) {
                                                 <?php foreach ($results as $key => $result): ?>
                                                     <tr>
                                                         <td><?= $key + 1 ?></td>
-                                                        <td><?= $result['participant_name'] ?></td>
+                                                        <td><?= htmlspecialchars($result['participant_name'], ENT_QUOTES, 'UTF-8') ?></td>
                                                         <td><?= $result['total_questions'] ?></td>
                                                         <td><?= $result['answered_questions'] ?></td>
                                                         <td>
