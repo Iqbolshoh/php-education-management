@@ -86,25 +86,25 @@ CREATE TABLE IF NOT EXISTS results (
     FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE
 );
 
-CREATE TABLE questions (
+CREATE TABLE IF NOT EXISTS questions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     lesson_id INT,
     question_text TEXT NOT NULL,
     FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE
 );
 
-CREATE TABLE answers (
+CREATE TABLE IF NOT EXISTS answers (
     id INT AUTO_INCREMENT PRIMARY KEY,
     question_id INT,
     answer_text VARCHAR(255) NOT NULL,
-    FOREIGN KEY (question_id) REFERENCES questions(id)
+    FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
 );
 
 
 -- ==============================  
 -- 📥 DATA INSERTION (COMPLETE)  
 -- ==============================  
--- DEFAULT PASSWORD: "IQBOLSHOH" (HASHED FOR SECURITY)  
+-- DEMO PASSWORD: "IQBOLSHOH" (bcrypt hash) - change it after the first login  
 -- ==============================  
 
 INSERT INTO
@@ -121,7 +121,7 @@ VALUES
         'Ilhomjonov',
         'iilhomjonov777@gmail.com',
         'iqbolshoh',
-        '52be5ff91284c65bac56f280df55f797a5c505f7ef66317ff358e34791507027'
+        '$2y$12$ofqti1Iqx3xF3Jd26IKGoOYvhxgAgdVGbXukv8ousSSSxn.J.H8zK'
     );
 
 INSERT INTO

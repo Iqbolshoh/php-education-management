@@ -1,22 +1,27 @@
 <?php
-session_start();
+include __DIR__ . '/../config.php';
+start_secure_session();
 
 if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
     header("Location: ../admin/");
     exit;
 }
 
-include '../config.php';
 $query = new Database();
 
 if (isset($_POST['submit'])) {
-    $username = $_POST['username'];
-    $password = $query->hashPassword($_POST['password']);
-    $result = $query->select('users', '*', "username = ? AND password = ?", [$username, $password], 'ss');
+    $username = (string) ($_POST['username'] ?? '');
+    $password = (string) ($_POST['password'] ?? '');
+    $result = $query->select('users', '*', "username = ?", [$username], 's');
+    $user = is_array($result) && count($result) > 0 ? $result[0] : null;
+    $needsRehash = false;
 
-    if (count($result) > 0) {
-        $user = $result[0];
+    if ($user && $query->verifyPassword($password, $user['password'], $needsRehash)) {
+        if ($needsRehash) {
+            $query->update('users', ['password' => $query->hashPassword($password)], "id = ?", [(int) $user['id']], 'i');
+        }
 
+        session_regenerate_id(true);
         $_SESSION['loggedin'] = true;
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username'];

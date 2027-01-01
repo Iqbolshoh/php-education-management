@@ -1,5 +1,5 @@
 <?php include 'auth.php' ?>
-<?
+<?php
 
 $lessonid = isset($_GET['lessonid']) ? intval($_GET['lessonid']) : null;
 
@@ -12,6 +12,7 @@ if ($lessonid !== null) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['add_lesson'])) {
     foreach ($_POST['title'] as $id => $title) {
+        $id = intval($id);
         $description =  $_POST['description'][$id];
         $type =  $_POST['type'][$id];
         $link =  $_POST['link'][$id];
@@ -26,16 +27,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['add_lesson'])) {
         ], "id = '$id'");
     }
 
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+    header("Location: lesson.php?lessonid=$lessonid");
     exit;
 }
 
 if (isset($_GET['delete_id'])) {
-    $delete_id = $_GET['delete_id'];
+    $delete_id = intval($_GET['delete_id']);
 
     $query->delete('lesson_items', "id = '$delete_id'");
 
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+    header("Location: lesson.php?lessonid=$lessonid");
     exit;
 }
 
@@ -55,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_lesson'])) {
         'position' => $position
     ]);
 
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+    header("Location: lesson.php?lessonid=$lessonid");
     exit;
 }
 
@@ -254,12 +255,12 @@ $lessons = $query->select('lesson_items', '*', "lesson_id = '$lessonid' ORDER BY
                                                 <div class="form-group">
                                                     <p class="lesson-item-title"><strong>Item_<?= $index + 1 ?></strong></p>
                                                     <label for="title[<?php echo $lesson['id']; ?>]">Title</label>
-                                                    <input type="text" name="title[<?php echo $lesson['id']; ?>]" value="<?php echo ($lesson['title']); ?>" class="form-control" required>
+                                                    <input type="text" name="title[<?php echo $lesson['id']; ?>]" value="<?= e(($lesson['title'])) ?>" class="form-control" required>
                                                 </div>
 
                                                 <div class="form-group">
                                                     <label for="description[<?php echo $lesson['id']; ?>]">Description</label>
-                                                    <textarea name="description[<?php echo $lesson['id']; ?>]" class="form-control" required rows="5"><?php echo ($lesson['description']); ?></textarea>
+                                                    <textarea name="description[<?php echo $lesson['id']; ?>]" class="form-control" required rows="5"><?= e(($lesson['description'])) ?></textarea>
                                                 </div>
 
                                                 <div class="form-group">
@@ -272,14 +273,14 @@ $lessons = $query->select('lesson_items', '*', "lesson_id = '$lessonid' ORDER BY
 
                                                 <div class="form-group video-link" id="link-field-<?php echo $lesson['id']; ?>" style="display: <?php echo ($lesson['type'] == 'video') ? 'block' : 'none'; ?>;">
                                                     <label for="link[<?php echo $lesson['id']; ?>]">Link </label> <span>(youtube.com)</span>
-                                                    <input type="text" name="link[<?php echo $lesson['id']; ?>]" value="<?php echo ($lesson['link']); ?>" class="form-control" id="link-<?php echo $lesson['id']; ?>" oninput="extractVideoId1(this, <?php echo $lesson['id']; ?>)">
+                                                    <input type="text" name="link[<?php echo $lesson['id']; ?>]" value="<?= e(($lesson['link'])) ?>" class="form-control" id="link-<?php echo $lesson['id']; ?>" oninput="extractVideoId1(this, <?php echo $lesson['id']; ?>)">
                                                 </div>
 
                                                 <div class="form-group">
                                                     <label for="position[<?php echo $lesson['id']; ?>]">Position</label>
                                                     <input type="number" name="position[<?php echo $lesson['id']; ?>]" value="<?php echo $lesson['position']; ?>" class="form-control" required>
                                                 </div>
-                                                <a href="?delete_id=<?php echo $lesson['id']; ?>" class="btn btn-danger">Delete</a>
+                                                <a href="?lessonid=<?= $lessonid ?>&delete_id=<?php echo $lesson['id']; ?>" class="btn btn-danger">Delete</a>
                                             </div>
                                         <?php endforeach; ?>
                                         <button type="submit" class="btn btn-warning mt-2">Update All</button>
@@ -298,7 +299,7 @@ $lessons = $query->select('lesson_items', '*', "lesson_id = '$lessonid' ORDER BY
                                         <option value="" selected disabled>-- Select a Lesson --</option>
                                         <?php foreach ($lessons as $index => $lesson): ?>
                                             <option value="<?= $lesson['id'] ?>" <?= $lesson['id'] == $lessonid ? 'selected' : '' ?>>
-                                                <?= $index + 1 . ". " . $lesson['title'] ?>
+                                                <?= e($index + 1 . ". " . $lesson['title']) ?>
                                             </option>
                                         <?php endforeach; ?>
                                     </select>

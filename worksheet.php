@@ -4,7 +4,8 @@ $query = new Database();
 
 if (isset($_GET['lessonid'])) {
     $lessonid = intval($_GET['lessonid']);
-    $participant_name = $_GET['participant_name'] ?? null;
+    $participant_name = trim((string) ($_GET['participant_name'] ?? ''));
+    $participant_name = $participant_name === '' ? null : mb_substr($participant_name, 0, 50);
 
     if (!$lessonid) {
         include '404.php';
@@ -47,9 +48,9 @@ if (isset($_GET['lessonid'])) {
             $testid = $test['id'];
             $correctOption = $query->select('test_options', 'id', "test_id = $testid AND is_correct = 1");
 
-            $correctAnswerId = $correctOption[0]['id'];
+            $correctAnswerId = $correctOption[0]['id'] ?? null;
 
-            if (isset($_POST["test_answer_$testid"]) && $_POST["test_answer_$testid"] == $correctAnswerId) {
+            if ($correctAnswerId !== null && isset($_POST["test_answer_$testid"]) && $_POST["test_answer_$testid"] == $correctAnswerId) {
                 $correctAnswersCount++;
             }
         }
@@ -87,23 +88,25 @@ if (isset($_GET['lessonid'])) {
             $text_correctAnswers[] = $text_option['answer_text'];
         }
 
-        $text_submittedAnswers = $_POST['answers'] ?? [];
+        $text_submittedAnswers = is_array($_POST['answers'] ?? null) ? $_POST['answers'] : [];
 
         foreach ($text_submittedAnswers as $text_index => $text_answer) {
-            if ($text_answer === $text_correctAnswers[$text_index]) {
+            if (isset($text_correctAnswers[$text_index]) && $text_answer === $text_correctAnswers[$text_index]) {
                 $correctAnswersCount++;
             }
         }
 
         $totalQuestions = count($tests) + count($tru_falses) + count($dropdowns) + count($fill_in_the_blanks) + count($matchings) + count($text_correctAnswers);
-        $percentage = ($correctAnswersCount / $totalQuestions) * 100;
+        $percentage = $totalQuestions > 0 ? ($correctAnswersCount / $totalQuestions) * 100 : 0;
 
-        $query->insert('results', [
-            'lesson_id' => $lessonid,
-            'participant_name' => $participant_name,
-            'answered_questions' => $correctAnswersCount,
-            'total_questions' => $totalQuestions
-        ]);
+        if ($participant_name !== null && $totalQuestions > 0) {
+            $query->insert('results', [
+                'lesson_id' => $lessonid,
+                'participant_name' => $participant_name,
+                'answered_questions' => $correctAnswersCount,
+                'total_questions' => $totalQuestions
+            ]);
+        }
         ?>
         <script>
             document.addEventListener("DOMContentLoaded", function () {
@@ -134,7 +137,7 @@ if (isset($_GET['lessonid'])) {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>WorkSheet | Task for: <?= $lesson[0]['title'] ?></title>
+        <title>WorkSheet | Task for: <?= e($lesson[0]['title']) ?></title>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     </head>
 
@@ -374,7 +377,7 @@ if (isset($_GET['lessonid'])) {
 
             <?php $delay = 0 ?>
 
-            <h1 class="title">Task for: <?= $lesson[0]['title'] ?></h1>
+            <h1 class="title">Task for: <?= e($lesson[0]['title']) ?></h1>
 
             <?php if ($participant_name): ?>
 
@@ -392,7 +395,7 @@ if (isset($_GET['lessonid'])) {
                                         ?>
                                         <div id="delay-animation" style="animation-delay: <?= $delay += 0.1 ?>s">
                                             <label for="test_question_<?= $testid; ?>">
-                                                <p style="white-space: pre-wrap;"><?= ($index + 1) . ')   ' . $test['question'] ?></p>
+                                                <p style="white-space: pre-wrap;"><?= e(($index + 1) . ')   ' . $test['question']) ?></p>
                                             </label><br>
 
                                             <div class="options">
@@ -400,7 +403,7 @@ if (isset($_GET['lessonid'])) {
                                                     <label>
                                                         <input type="radio" name="test_answer_<?= $testid; ?>"
                                                             id="test_answer_<?= $option['id']; ?>"
-                                                            value="<?= $option['id'] ?>"><?= $option['option_text'] ?>
+                                                            value="<?= $option['id'] ?>"><?= e($option['option_text']) ?>
                                                     </label><br>
                                                 <?php endforeach; ?>
                                             </div>
@@ -418,7 +421,7 @@ if (isset($_GET['lessonid'])) {
                                     <?php foreach ($tru_falses as $index => $tru_false): ?>
                                         <div id="delay-animation" style="animation-delay: <?= $delay += 0.1 ?>s">
                                             <label for="tru_false_statement_<?= $tru_false['id']; ?>">
-                                                <p style="white-space: pre-wrap;"> <?= ($index + 1) . ')   ' . $tru_false['statement'] ?>
+                                                <p style="white-space: pre-wrap;"> <?= e(($index + 1) . ')   ' . $tru_false['statement']) ?>
                                                 </p>
                                             </label><br>
                                             <div class="options">
@@ -451,13 +454,13 @@ if (isset($_GET['lessonid'])) {
                                         <div id="delay-animation" style="animation-delay: <?= $delay += 0.1 ?>s">
                                             <?php shuffle($dropdownOptions); ?>
                                             <label for="dropdown_question_<?= $dropdown['id']; ?>">
-                                                <p style="white-space: pre-wrap;"><?= ($index + 1) . ')   ' . $dropdown['question'] ?></p>
+                                                <p style="white-space: pre-wrap;"><?= e(($index + 1) . ')   ' . $dropdown['question']) ?></p>
                                             </label><br>
                                             <select name="dropdown_answer_<?= $dropdown['id']; ?>"
                                                 id="dropdown_question_<?= $dropdown['id']; ?>" class="dropdown">
                                                 <option value="" disabled selected>-- Select Section --</option>
                                                 <?php foreach ($dropdownOptions as $dropdownOption): ?>
-                                                    <option value="<?= $dropdownOption ?>"><?= $dropdownOption ?></option>
+                                                    <option value="<?= e($dropdownOption) ?>"><?= e($dropdownOption) ?></option>
                                                 <?php endforeach; ?>
                                             </select><br>
                                             <hr>
@@ -474,7 +477,7 @@ if (isset($_GET['lessonid'])) {
                                     <?php foreach ($fill_in_the_blanks as $index => $blank): ?>
                                         <div id="delay-animation" style="animation-delay: <?= $delay += 0.1 ?>s">
                                             <label for="fill_in_the_blank_<?= $blank['id']; ?>">
-                                                <p style="white-space: pre-wrap;"><?= ($index + 1) . ')   ' . $blank['sentence'] ?> </p>
+                                                <p style="white-space: pre-wrap;"><?= e(($index + 1) . ')   ' . $blank['sentence']) ?> </p>
                                             </label><br>
                                             <input type="text" name="fill_in_the_blank_answer_<?= $blank['id']; ?>"
                                                 placeholder="Enter your answer"><br>
@@ -500,7 +503,7 @@ if (isset($_GET['lessonid'])) {
                                                 <div class="left-side">
                                                     <label for="matching_<?= $matching['id']; ?>">
                                                         <p style="white-space: pre-wrap;">
-                                                            <?= ($index + 1) . ')   ' . $matching['left_side'] ?>
+                                                            <?= e(($index + 1) . ')   ' . $matching['left_side']) ?>
                                                         </p>
                                                     </label>
                                                 </div>
@@ -510,7 +513,7 @@ if (isset($_GET['lessonid'])) {
                                                         id="matching_<?= $matching['id']; ?>" class="matching-dropdown">
                                                         <option value="" disabled selected>-- Select Section --</option>
                                                         <?php foreach ($matchingOptions as $matchingOption): ?>
-                                                            <option value="<?= $matchingOption ?>"><?= $matchingOption ?></option>
+                                                            <option value="<?= e($matchingOption) ?>"><?= e($matchingOption) ?></option>
                                                         <?php endforeach; ?>
                                                     </select>
                                                 </div>
@@ -525,7 +528,7 @@ if (isset($_GET['lessonid'])) {
                         <div id="delay-animation" style="animation-delay: <?= $delay += 0.1 ?>s">
                             <?php if (!empty($text_questions)): ?>
                                 <h3 class="title_h3">Question:</h3>
-                                <p style="white-space: pre-wrap;" class="question-text"><?= $text_questions[0]['question_text'] ?></p>
+                                <p style="white-space: pre-wrap;" class="question-text"><?= e($text_questions[0]['question_text']) ?></p>
                                 <div class="answers-container">
                                     <?php foreach ($text_options as $text_index => $text_option) { ?>
                                         <div id="delay-animation" style="animation-delay: <?= $delay += 0.1 ?>s">
@@ -539,8 +542,8 @@ if (isset($_GET['lessonid'])) {
                                                     class="answer-select">
                                                     <option value="" disabled selected>-- Select Section --</option>
                                                     <?php foreach ($text_optionsSelecs as $text_optionsSelec) { ?>
-                                                        <option value="<?= $text_optionsSelec['answer_text'] ?>">
-                                                            <?= $text_optionsSelec['answer_text'] ?>
+                                                        <option value="<?= e($text_optionsSelec['answer_text']) ?>">
+                                                            <?= e($text_optionsSelec['answer_text']) ?>
                                                         </option>
                                                     <?php } ?>
                                                 </select>

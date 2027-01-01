@@ -1,8 +1,8 @@
 <?php include 'auth.php'?>
-<?
+<?php
 
-$user = $query->select('users', '*')[0];
-$topics = $query->select('lessons', '*')[0];
+$user = $query->select('users', '*', 'id = ?', [(int) $_SESSION['user_id']], 'i')[0];
+$topics = $query->select('lessons', '*');
 $results = $query->select('results', '*');
 
 $tests = count($query->select('test', '*'));
@@ -50,9 +50,9 @@ $question = $tests + $tru_falses + $dropdowns + $fill_in_the_blanks + $matchings
 
               <div class="small-box bg-info">
                 <div class="inner">
-                  <h3><?= $user['first_name'] ?></h3>
+                  <h3><?= e($user['first_name']) ?></h3>
 
-                  <p><?= $user['email'] ?></p>
+                  <p><?= e($user['email']) ?></p>
                 </div>
                 <div class="icon">
                   <i class="ion ion-bag"></i>
@@ -65,7 +65,7 @@ $question = $tests + $tru_falses + $dropdowns + $fill_in_the_blanks + $matchings
 
               <div class="small-box bg-success">
                 <div class="inner">
-                  <h3><?= count($topics) . ' Topics' ?></sup></h3>
+                  <h3><?= count($topics) . ' Topics' ?></h3>
 
                   <p>Available in the system</p>
                 </div>

@@ -1,5 +1,5 @@
 <?php include 'auth.php'?>
-<?
+<?php
 
 $user_id = $_SESSION['user_id'];
 $result = $query->select('users', '*', "id = $user_id");
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ], "id = $user_id");
     }
 
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+    header("Location: user.php");
     exit;
 }
 ?>

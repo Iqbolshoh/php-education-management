@@ -1,5 +1,5 @@
 <?php include 'auth.php'?>
-<?
+<?php
 
 $lessonid = isset($_GET['lessonid']) ? intval($_GET['lessonid']) : null;
 
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (isset($_POST['update_true_false'])) {
         foreach ($_POST['statement'] as $id => $statement) {
-            $statement = ($statement);
+            $id = intval($id);
             $is_true = isset($_POST['is_true'][$id]) ? 1 : 0;
 
             $query->update('tru_false', [
@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
 if (isset($_GET['delete_id'])) {
-    $delete_id = $_GET['delete_id'];
+    $delete_id = intval($_GET['delete_id']);
     $query->delete('tru_false', "id = '$delete_id'");
     header("Location: true_false.php?lessonid=$lessonid");
     exit;
@@ -194,7 +194,7 @@ if (isset($_GET['delete_id'])) {
                                                         <tr>
                                                             <td><?= $index + 1 ?></td>
                                                             <td>
-                                                                <textarea name="statement[<?= $question['id'] ?>]" class="form-control" rows="3"><?= $question['statement'] ?></textarea>
+                                                                <textarea name="statement[<?= $question['id'] ?>]" class="form-control" rows="3"><?= e($question['statement']) ?></textarea>
                                                             </td>
                                                             <td>
                                                                 <input type="checkbox" name="is_true[<?= $question['id'] ?>]" <?= $question['is_true'] ? 'checked' : '' ?>>
@@ -224,7 +224,7 @@ if (isset($_GET['delete_id'])) {
                                         <option value="" selected disabled>-- Select a Lesson --</option>
                                         <?php foreach ($lessons as $index => $lesson): ?>
                                             <option value="<?= $lesson['id'] ?>" <?= $lesson['id'] == $lessonid ? 'selected' : '' ?>>
-                                                <?= $index + 1 . ". " . $lesson['title'] ?>
+                                                <?= e($index + 1 . ". " . $lesson['title']) ?>
                                             </option>
                                         <?php endforeach; ?>
                                     </select>

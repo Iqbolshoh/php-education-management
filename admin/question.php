@@ -1,5 +1,5 @@
 <?php include 'auth.php'?>
-<?
+<?php
 
 $lessonid = isset($_GET['lessonid']) ? intval($_GET['lessonid']) : null;
 
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
         }
     } elseif (isset($_POST['update_question'])) {
-        $question_id = $_POST['question_id'];
+        $question_id = intval($_POST['question_id']);
         $question_text = $_POST['question_text'];
         $query->update('questions', ['question_text' => $question_text], "id = $question_id");
 
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 if (isset($_GET['delete_question_id'])) {
-    $delete_question_id = $_GET['delete_question_id'];
+    $delete_question_id = intval($_GET['delete_question_id']);
     $query->delete('answers', "question_id = '$delete_question_id'");
     $query->delete('questions', "id = '$delete_question_id'");
     header("Location: ?lessonid=$lessonid");
@@ -148,7 +148,7 @@ if (isset($_GET['delete_question_id'])) {
                                     <input type="hidden" name="question_id" value="<?= $edit_question['id'] ?? '' ?>">
                                     <div class="form-group">
                                         <label for="question_text">Question Text</label>
-                                        <textarea name="question_text" id="question_text" class="form-control" rows="4" placeholder="Enter the question" required><?= $edit_question['question_text'] ?? '' ?></textarea>
+                                        <textarea name="question_text" id="question_text" class="form-control" rows="4" placeholder="Enter the question" required><?= e($edit_question['question_text'] ?? '') ?></textarea>
                                     </div>
 
                                     <div id="answers-container">
@@ -156,7 +156,7 @@ if (isset($_GET['delete_question_id'])) {
                                         <?php if ($edit_question): ?>
                                             <?php foreach ($edit_answers as $index => $answer): ?>
                                                 <div class="answer-item d-flex align-items-center mb-2">
-                                                    <input type="text" name="answers[]" class="form-control mr-2" placeholder="Answer text" value="<?= $answer['answer_text'] ?>" required>
+                                                    <input type="text" name="answers[]" class="form-control mr-2" placeholder="Answer text" value="<?= e($answer['answer_text']) ?>" required>
                                                     <button type="button" class="btn btn-danger btn-sm ml-2 remove-answer">Remove</button>
                                                 </div>
                                             <?php endforeach; ?>
@@ -192,7 +192,7 @@ if (isset($_GET['delete_question_id'])) {
                                                 <td><?= $index + 1 ?></td>
                                                 <td>
 
-                                                <td><?= $question['question_text'] ?></td>
+                                                <td><?= e($question['question_text']) ?></td>
                                                 <td>
                                                     <a href="?lessonid=<?= $lessonid ?>&edit_question_id=<?= $question['id'] ?>" class="btn btn-warning btn-sm">Edit</a>
                                                     <a href="?lessonid=<?= $lessonid ?>&delete_question_id=<?= $question['id'] ?>" class="btn btn-danger btn-sm">Delete</a>
@@ -213,7 +213,7 @@ if (isset($_GET['delete_question_id'])) {
                                         <option value="" selected disabled>-- Select a Lesson --</option>
                                         <?php foreach ($lessons as $index => $lesson): ?>
                                             <option value="<?= $lesson['id'] ?>" <?= $lesson['id'] == $lessonid ? 'selected' : '' ?>>
-                                                <?= $index + 1 . ". " . $lesson['title'] ?>
+                                                <?= e($index + 1 . ". " . $lesson['title']) ?>
                                             </option>
                                         <?php endforeach; ?>
                                     </select>

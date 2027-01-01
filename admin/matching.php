@@ -1,5 +1,5 @@
 <?php include 'auth.php' ?>
-<?
+<?php
 
 $lessonid = isset($_GET['lessonid']) ? intval($_GET['lessonid']) : null;
 
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'right_side' => $right_side
         ]);
     } elseif (isset($_POST['update_matching'])) {
-        $matching_id = $_POST['matching_id'];
+        $matching_id = intval($_POST['matching_id']);
         $left_side = $_POST['left_side'];
         $right_side = $_POST['right_side'];
 
@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 if (isset($_GET['delete_id'])) {
-    $delete_id = $_GET['delete_id'];
+    $delete_id = intval($_GET['delete_id']);
     $query->delete('matching', "id = '$delete_id'");
     header("Location: ?lessonid=$lessonid");
     exit;
@@ -134,11 +134,11 @@ if (isset($_GET['delete_id'])) {
                                 <input type="hidden" name="matching_id" value="<?= $edit_matching['id'] ?? '' ?>">
                                 <div class="form-group">
                                     <label for="left_side">Left Side</label>
-                                    <textarea name="left_side" id="left_side" class="form-control" rows="4" placeholder="Enter left side content" required><?= $edit_matching['left_side'] ?? '' ?></textarea>
+                                    <textarea name="left_side" id="left_side" class="form-control" rows="4" placeholder="Enter left side content" required><?= e($edit_matching['left_side'] ?? '') ?></textarea>
                                 </div>
                                 <div class="form-group">
                                     <label for="right_side">Right Side</label>
-                                    <input type="text" name="right_side" id="right_side" class="form-control" placeholder="Enter right side content" required value="<?= $edit_matching['right_side'] ?? '' ?>">
+                                    <input type="text" name="right_side" id="right_side" class="form-control" placeholder="Enter right side content" required value="<?= e($edit_matching['right_side'] ?? '') ?>">
                                 </div>
 
                                 <div class="form-group mt-4">
@@ -164,9 +164,9 @@ if (isset($_GET['delete_id'])) {
                                             <tr>
                                                 <td><?= $index + 1 ?></td>
                                                 <td>
-                                                    <p style="white-space: pre-wrap;"><?= $matching['left_side'] ?></p>
+                                                    <p style="white-space: pre-wrap;"><?= e($matching['left_side']) ?></p>
                                                 </td>
-                                                <td><?= $matching['right_side'] ?></td>
+                                                <td><?= e($matching['right_side']) ?></td>
                                                 <td>
                                                     <a href="?lessonid=<?= $lessonid ?>&edit_matching_id=<?= $matching['id'] ?>" class="btn btn-warning btn-sm">Edit</a>
                                                     <a href="?lessonid=<?= $lessonid ?>&delete_id=<?= $matching['id'] ?>" class="btn btn-danger btn-sm">Delete</a>
@@ -187,7 +187,7 @@ if (isset($_GET['delete_id'])) {
                                         <option value="" selected disabled>-- Select a Lesson --</option>
                                         <?php foreach ($lessons as $index => $lesson): ?>
                                             <option value="<?= $lesson['id'] ?>" <?= $lesson['id'] == $lessonid ? 'selected' : '' ?>>
-                                                <?= $index + 1 . ". " . $lesson['title'] ?>
+                                                <?= e($index + 1 . ". " . $lesson['title']) ?>
                                             </option>
                                         <?php endforeach; ?>
                                     </select>
